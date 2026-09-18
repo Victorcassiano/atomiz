@@ -1,0 +1,11 @@
+{
+  "identifier": "default",
+  "description": "Permissões padrão do Atomiz",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "dialog:default",
+    "dialog:allow-save",
+    "dialog:allow-open"
+  ]
+}
