@@ -63,7 +63,7 @@ jobs:
 
       - name: Build Tauri (Windows NSIS)
         working-directory: src-tauri
-        run: cargo tauri build --bundles nsis -- --release
+        run: cargo tauri build --bundles nsis
 
       - name: Upload Windows installer artifact
         uses: actions/upload-artifact@v4
@@ -115,7 +115,7 @@ jobs:
 
       - name: Build Tauri (Linux deb + AppImage)
         working-directory: src-tauri
-        run: cargo tauri build --bundles deb,appimage --release
+        run: cargo tauri build --bundles deb,appimage
 
       - name: Upload Linux deb artifact
         uses: actions/upload-artifact@v4
