@@ -63,7 +63,7 @@ jobs:
 
       - name: Build Tauri (Windows NSIS)
         working-directory: src-tauri
-        run: cargo tauri build --bundles nsis --release
+        run: cargo tauri build --bundles nsis -- --release
 
       - name: Upload Windows installer artifact
         uses: actions/upload-artifact@v4
@@ -107,6 +107,8 @@ jobs:
             librsvg2-dev
           # WebKitGTK dev package name varies by Ubuntu version
           sudo apt-get install -y libwebkit2gtk-4.0-dev || sudo apt-get install -y libwebkit2gtk-4.1-dev
+          # NOTE: libgobject-2.0-dev package name may differ on Ubuntu 26.04 ("resolute").
+          # If apt-get fails with "Unable to locate package", try libgobject-2.0-0-dev instead.
 
       - name: Install tauri-cli CLI
         run: cargo install tauri-cli
