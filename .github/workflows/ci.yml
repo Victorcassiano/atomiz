@@ -99,7 +99,6 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y \
             libglib2.0-dev \
-            libgobject-2.0-dev \
             libgio-2.0-dev \
             libssl-dev \
             libgtk-3-dev \
@@ -107,8 +106,6 @@ jobs:
             librsvg2-dev
           # WebKitGTK dev package name varies by Ubuntu version
           sudo apt-get install -y libwebkit2gtk-4.0-dev || sudo apt-get install -y libwebkit2gtk-4.1-dev
-          # NOTE: libgobject-2.0-dev package name may differ on Ubuntu 26.04 ("resolute").
-          # If apt-get fails with "Unable to locate package", try libgobject-2.0-0-dev instead.
 
       - name: Install tauri-cli CLI
         run: cargo install tauri-cli
