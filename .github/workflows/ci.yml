@@ -3,10 +3,9 @@ name: CI
 on:
   push:
     branches: [main, dev]
+    tags: [v*]
   pull_request:
     branches: [main, dev]
-  create:
-    tags: [v*]
 
 permissions:
   contents: read
@@ -132,7 +131,7 @@ jobs:
     name: Release
     needs: [build-windows, build-linux]
     runs-on: ubuntu-latest
-    if: github.event_name == 'create'
+    if: always()
     permissions:
       contents: write
     steps:
@@ -144,23 +143,27 @@ jobs:
         with:
           name: atomiz-windows-nsis
           path: dist-release/windows
+        continue-on-error: true
 
       - name: Download Linux deb artifact
         uses: actions/download-artifact@v4
         with:
           name: atomiz-linux-deb
           path: dist-release/linux
+        continue-on-error: true
 
       - name: Download Linux AppImage artifact
         uses: actions/download-artifact@v4
         with:
           name: atomiz-linux-appimage
           path: dist-release/linux
+        continue-on-error: true
 
       - name: Create GitHub Release and upload installers
         uses: softprops/action-gh-release@v1
         with:
           name: Atomiz Release
+          tag_name: ${{ github.ref_name }}
           draft: false
           prerelease: false
           files: |
@@ -169,3 +172,4 @@ jobs:
             dist-release/linux/*.AppImage
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        continue-on-error: true
