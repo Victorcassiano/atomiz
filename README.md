@@ -6,6 +6,36 @@ Construído com **React 19**, **Vite 6**, **Tailwind CSS 4** (frontend) e **Taur
 
 ---
 
+## 📥 Baixar e instalar (usuários finais)
+
+Baixe o instalador para o seu sistema nas [Releases do GitHub](https://github.com/usuario/atomiz/releases).
+
+> **Atenção:** substitua `usuario` pelo nome de usuário ou organização do seu repositório no GitHub antes de compartilhar esses links. Os arquivos de instalação (`.msi`, `.deb`, `.AppImage`) são publicados como anexos (assets) de cada release.
+
+### Windows
+
+Baixe o instalador **`.msi`** mais recente na [página de releases](https://github.com/usuario/atomiz/releases), execute-o e siga o assistente de instalação. O Atomiz será instalado no seu PC e ficará disponível no menu Iniciar.
+
+### Linux
+
+Escolha um dos pacotes abaixo na [página de releases](https://github.com/usuario/atomiz/releases):
+
+- **`.deb`** — Debian, Ubuntu e derivados:
+  ```bash
+  sudo dpkg -i atomiz_1.0.0_amd64.deb
+  sudo apt-get install -f   # corrige dependências, se necessário
+  ```
+
+- **`.AppImage`** — funciona em qualquer distro Linux:
+  ```bash
+  chmod +x Atomiz-1.0.0.AppImage
+  ./Atomiz-1.0.0.AppImage
+  ```
+
+> Os nomes exatos dos arquivos podem variar conforme a versão. Confira o nome do arquivo na página de releases antes de executar os comandos.
+
+---
+
 ## 📋 Pré-requisitos
 
 Antes de começar, certifique-se de ter instalado:

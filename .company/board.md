@@ -1,8 +1,7 @@
-# Board da Empresa
+# Board - TenLabs DevOps
 
-| Tarefa | Agente | Fase | Status | Proximo passo |
-|---|---|---|---|---|
-| Executar todos os testes e validar pos-lint/format | QA Engineer | validacao | concluido | Reportar resultados finais |
-| Revisao geral de qualidade (T-REV-01) | QA Engineer | revisao-geral | concluido | Entregar relatorio e recomendacao de release |
-| Finalizacao v1.0.0 (T-FINAL-01) | Agente | finalizacao | concluido | Commit dos arquivos staged em tarefa separada |
-| Release v1.0.0 (T-FINAL-02) | Agente | release | concluido | Commit, tag v1.0.0 e push origin/main --tags |
+## FASE 4 - Lancamento/Release (CI/CD)
+
+| Tarefa | ID | Status | Responsavel | Ultima atualizacao |
+|--------|----|--------|-------------|--------------------|
+| Fix dependencias GLIB/GObject/GIO no build-linux | T-RELEASE-01-FIX-DEPS | FEITO | DevOps Engineer | 2026-12-04 |
