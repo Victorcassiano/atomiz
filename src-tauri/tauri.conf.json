@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/nicegui/tauri/dev/crates/tauri-config-schema/schema.json",
+  "$schema": "https://schema.tauri.app/config/2",
   "productName": "Atomiz",
   "version": "1.0.0",
   "identifier": "com.atomiz.app",
@@ -10,18 +10,20 @@
     "frontendDist": "../dist"
   },
   "app": {
-    "withGlobalTauri": true,
+    "withGlobalTauri": false,
     "windows": [
       {
-        "title": "Atomiz — Compressor de Arquivos",
-        "width": 700,
-        "height": 620,
+        "title": "Atomiz - Compressor de arquivos",
+        "width": 800,
+        "height": 800,
+        "minWidth": 600,
+        "minHeight": 500,
         "resizable": true,
         "center": true
       }
     ],
     "security": {
-      "csp": null
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost"
     }
   },
   "bundle": {
@@ -33,6 +35,42 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
+    ],
+    "resources": [
+      "resources/ffmpeg/ffmpeg.exe",
+      "resources/ffmpeg/ffmpeg"
+    ],
+    "windows": {
+      "nsis": {
+        "installerIcon": "icons/icon.ico"
+      }
+    },
+    "fileAssociations": [
+      {
+        "ext": ["pdf"],
+        "name": "PDF Document",
+        "description": "Documento PDF para compressão"
+      },
+      {
+        "ext": ["jpg", "jpeg", "png", "webp"],
+        "name": "Image File",
+        "description": "Imagem para compressão"
+      },
+      {
+        "ext": ["docx", "pptx", "xlsx"],
+        "name": "Office Document",
+        "description": "Documento Office para compressão"
+      },
+      {
+        "ext": ["txt", "csv"],
+        "name": "Text File",
+        "description": "Arquivo de texto para compressão"
+      },
+      {
+        "ext": ["mp4", "avi", "mkv", "mov", "webm", "flv", "wmv"],
+        "name": "Video File",
+        "description": "Vídeo para compressão"
+      }
     ]
   }
 }

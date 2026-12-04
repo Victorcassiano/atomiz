@@ -1,73 +1,45 @@
-import { useState } from "react";
-import { save } from "@tauri-apps/plugin-dialog";
-import { invoke } from "@tauri-apps/api/core";
-import { listen } from "@tauri-apps/api/event";
-import { Loader2 } from "lucide-react";
-import type { FileInfo, CompressionResult, ProgressPayload, CustomParams } from "../types";
+import { useCompressAction } from '../hooks/useCompressAction';
+import type {
+  BatchFileItem,
+  BatchFileResult,
+  CompressionLevel,
+  CompressionResult,
+  CustomParams,
+} from '../types';
+import Button from './Button';
 
 interface CompressButtonProps {
-  file: FileInfo;
-  level: string;
+  files: BatchFileItem[];
+  level: CompressionLevel;
   customParams?: CustomParams;
-  onProgress: () => void;
-  onComplete: (result: CompressionResult) => void;
+  onFileStart: (index: number) => void;
+  onFileDone: (index: number, result?: CompressionResult, error?: string) => void;
+  onBatchComplete: (results: BatchFileResult[]) => void;
   onError: (message: string) => void;
 }
 
-export default function CompressButton({ file, level, customParams, onProgress, onComplete, onError }: CompressButtonProps) {
-  const [isLoading, setIsLoading] = useState(false);
-
-  const handleCompress = async () => {
-    const ext = file.extension.toLowerCase();
-    const outputPath = await save({
-      defaultPath: `${file.name.replace(/\.[^.]+$/, "")}_comprimido.${ext}`,
-      filters: [{ name: "Arquivo comprimido", extensions: [ext] }],
-    });
-
-    if (!outputPath) return;
-
-    setIsLoading(true);
-    onProgress();
-
-    try {
-      const unlisten = await listen<ProgressPayload>("compression-progress", (event) => {
-        const { percent, message } = event.payload;
-        window.dispatchEvent(
-          new CustomEvent("progress-update", { detail: { percent, message } })
-        );
-      });
-
-      const result: CompressionResult = await invoke("compress_file", {
-        inputPath: file.path,
-        outputPath,
-        level,
-        customParams: customParams ?? null,
-      });
-
-      unlisten();
-      onComplete(result);
-    } catch (err) {
-      const message = typeof err === "string" ? err : "Erro desconhecido ao comprimir arquivo.";
-      onError(message);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+export default function CompressButton({
+  files,
+  level,
+  customParams,
+  onFileStart,
+  onFileDone,
+  onBatchComplete,
+  onError,
+}: CompressButtonProps) {
+  const { isLoading, compress } = useCompressAction();
 
   return (
-    <button
-      onClick={handleCompress}
-      disabled={isLoading}
-      className="w-full py-3 px-6 bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-semibold rounded-xl hover:from-violet-700 hover:to-indigo-700 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+    <Button
+      variant="primary"
+      size="lg"
+      loading={isLoading}
+      onClick={() =>
+        compress(files, level, customParams, { onFileStart, onFileDone, onBatchComplete, onError })
+      }
+      className="w-full"
     >
-      {isLoading ? (
-        <>
-          <Loader2 className="w-5 h-5 animate-spin" />
-          Processando...
-        </>
-      ) : (
-        "Comprimir"
-      )}
-    </button>
+      Comprimir {files.length > 1 ? `${files.length} arquivos` : 'arquivo'}
+    </Button>
   );
 }

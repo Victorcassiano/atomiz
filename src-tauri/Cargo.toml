@@ -9,6 +9,13 @@ edition = "2021"
 name = "atomiz_lib"
 crate-type = ["lib", "cdylib", "staticlib"]
 
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
@@ -17,6 +24,7 @@ tauri = { version = "2", features = [] }
 tauri-plugin-dialog = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+tokio = { version = "1", features = ["rt"] }
 
 # Compressão de PDF
 lopdf = { version = "0.44", features = ["image"] }
@@ -30,5 +38,8 @@ zip = { version = "2", features = ["deflate"] }
 # Compressão genérica
 flate2 = "1"
 
-# Temp files
-tempfile = "3"
+# Vídeo (detecção de ffmpeg)
+regex = "1"
+
+# Preview de imagens (base64)
+base64 = "0.22"

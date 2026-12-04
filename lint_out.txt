@@ -1,0 +1,345 @@
+$ biome check src
+D:\Codigos\atomiz\biome.jsonc:15:13 deserialize  DEPRECATED  ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  i The use of the recommended field has been deprecated, and will removed in the next major version of Biome. Use preset instead.
+  
+    14 Ôöé   // Regras de lint recomendadas para TypeScript e React.
+  > 15 Ôöé   "linter": {
+       Ôöé             ^
+  > 16 Ôöé     "enabled": true,
+  > 17 Ôöé     "rules": {
+  > 18 Ôöé       "recommended": true
+  > 19 Ôöé     }
+  > 20 Ôöé   },
+       Ôöé   ^
+    21 Ôöé 
+    22 Ôöé   // Formata├º├úo de c├│digo.
+  
+  i Migrate the configuration with the proper command
+  
+  $ biome migrate
+  
+
+src\hooks\useCompressAction.test.tsx:73:10 lint/style/noNonNullAssertion ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  ! Forbidden non-null assertion.
+  
+    71 Ôöé     root.render(<Probe />);
+    72 Ôöé   });
+  > 73 Ôöé   return current!;
+       Ôöé          ^^^^^^^^
+    74 Ôöé };
+    75 Ôöé 
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src\hooks\useCompressor.test.tsx:58:10 lint/style/noNonNullAssertion ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  ! Forbidden non-null assertion.
+  
+    56 Ôöé     root.render(<Probe />);
+    57 Ôöé   });
+  > 58 Ôöé   return current!;
+       Ôöé          ^^^^^^^^
+    59 Ôöé };
+    60 Ôöé 
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src\hooks\useCompressor.test.tsx:61:75 lint/suspicious/noExplicitAny ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  ! Unexpected any. Specify a different type.
+  
+    59 Ôöé };
+    60 Ôöé 
+  > 61 Ôöé const stateOf = (hook: ReturnType<typeof useCompressor>) => hook.state as any;
+       Ôöé                                                                           ^^^
+    62 Ôöé 
+    63 Ôöé describe('useCompressor', () => {
+  
+  i any disables many type checking rules. Its use should be avoided.
+  
+  i Replace any with a specific type. If the type is not known, use unknown and narrow it before using the value.
+  
+
+src\hooks\useCompressor.test.tsx:72:20 lint/style/noNonNullAssertion ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  ! Forbidden non-null assertion.
+  
+    70 Ôöé     });
+    71 Ôöé 
+  > 72 Ôöé     expect(stateOf(current!).step).toBe('selected');
+       Ôöé                    ^^^^^^^^
+    73 Ôöé     expect(stateOf(current!).files).toHaveLength(2);
+    74 Ôöé     expect(stateOf(current!).files[0].status).toBe('pending');
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src\hooks\useCompressor.test.tsx:73:20 lint/style/noNonNullAssertion ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  ! Forbidden non-null assertion.
+  
+    72 Ôöé     expect(stateOf(current!).step).toBe('selected');
+  > 73 Ôöé     expect(stateOf(current!).files).toHaveLength(2);
+       Ôöé                    ^^^^^^^^
+    74 Ôöé     expect(stateOf(current!).files[0].status).toBe('pending');
+    75 Ôöé     expect(stateOf(current!).files[0].progress).toBe(0);
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src\hooks\useCompressor.test.tsx:74:20 lint/style/noNonNullAssertion ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  ! Forbidden non-null assertion.
+  
+    72 Ôöé     expect(stateOf(current!).step).toBe('selected');
+    73 Ôöé     expect(stateOf(current!).files).toHaveLength(2);
+  > 74 Ôöé     expect(stateOf(current!).files[0].status).toBe('pending');
+       Ôöé                    ^^^^^^^^
+    75 Ôöé     expect(stateOf(current!).files[0].progress).toBe(0);
+    76 Ôöé     expect(stateOf(current!).files[0].id).toBeDefined();
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src\hooks\useCompressor.test.tsx:75:20 lint/style/noNonNullAssertion ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  ! Forbidden non-null assertion.
+  
+    73 Ôöé     expect(stateOf(current!).files).toHaveLength(2);
+    74 Ôöé     expect(stateOf(current!).files[0].status).toBe('pending');
+  > 75 Ôöé     expect(stateOf(current!).files[0].progress).toBe(0);
+       Ôöé                    ^^^^^^^^
+    76 Ôöé     expect(stateOf(current!).files[0].id).toBeDefined();
+    77 Ôöé     expect(stateOf(current!).files[1].id).not.toBe(stateOf(current!).files[0].id);
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src\hooks\useCompressor.test.tsx:76:20 lint/style/noNonNullAssertion ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  ! Forbidden non-null assertion.
+  
+    74 Ôöé     expect(stateOf(current!).files[0].status).toBe('pending');
+    75 Ôöé     expect(stateOf(current!).files[0].progress).toBe(0);
+  > 76 Ôöé     expect(stateOf(current!).files[0].id).toBeDefined();
+       Ôöé                    ^^^^^^^^
+    77 Ôöé     expect(stateOf(current!).files[1].id).not.toBe(stateOf(current!).files[0].id);
+    78 Ôöé 
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src\hooks\useCompressor.test.tsx:77:20 lint/style/noNonNullAssertion ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  ! Forbidden non-null assertion.
+  
+    75 Ôöé     expect(stateOf(current!).files[0].progress).toBe(0);
+    76 Ôöé     expect(stateOf(current!).files[0].id).toBeDefined();
+  > 77 Ôöé     expect(stateOf(current!).files[1].id).not.toBe(stateOf(current!).files[0].id);
+       Ôöé                    ^^^^^^^^
+    78 Ôöé 
+    79 Ôöé     // Tauri API deve ter sido isolado (n├úo falha sem mock real)
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src\hooks\useCompressor.test.tsx:77:60 lint/style/noNonNullAssertion ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  ! Forbidden non-null assertion.
+  
+    75 Ôöé     expect(stateOf(current!).files[0].progress).toBe(0);
+    76 Ôöé     expect(stateOf(current!).files[0].id).toBeDefined();
+  > 77 Ôöé     expect(stateOf(current!).files[1].id).not.toBe(stateOf(current!).files[0].id);
+       Ôöé                                                            ^^^^^^^^
+    78 Ôöé 
+    79 Ôöé     // Tauri API deve ter sido isolado (n├úo falha sem mock real)
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src\hooks\useCompressor.test.tsx:95:35 lint/style/noNonNullAssertion ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  ! Forbidden non-null assertion.
+  
+    93 Ôöé       handleFilesSelected(infos);
+    94 Ôöé     });
+  > 95 Ôöé     const idParaRemover = stateOf(current!).files[1].id;
+       Ôöé                                   ^^^^^^^^
+    96 Ôöé 
+    97 Ôöé     act(() => {
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src\hooks\useCompressor.test.tsx:101:27 lint/style/noNonNullAssertion ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  ! Forbidden non-null assertion.
+  
+     99 Ôöé     });
+    100 Ôöé 
+  > 101 Ôöé     const state = stateOf(current!);
+        Ôöé                           ^^^^^^^^
+    102 Ôöé     expect(state.step).toBe('selected');
+    103 Ôöé     expect(state.files).toHaveLength(2);
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src\hooks\useCompressor.test.tsx:104:33 lint/suspicious/noExplicitAny ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  ! Unexpected any. Specify a different type.
+  
+    102 Ôöé     expect(state.step).toBe('selected');
+    103 Ôöé     expect(state.files).toHaveLength(2);
+  > 104 Ôöé     expect(state.files.some((f: any) => f.id === idParaRemover)).toBe(false);
+        Ôöé                                 ^^^
+    105 Ôöé 
+    106 Ôöé     // Remove o restante at├® esvaziar -> idle
+  
+  i any disables many type checking rules. Its use should be avoided.
+  
+  i Replace any with a specific type. If the type is not known, use unknown and narrow it before using the value.
+  
+
+src\hooks\useCompressor.test.tsx:111:20 lint/style/noNonNullAssertion ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  ! Forbidden non-null assertion.
+  
+    109 Ôöé       handleRemoveFile(state.files[1].id);
+    110 Ôöé     });
+  > 111 Ôöé     expect(stateOf(current!).step).toBe('idle');
+        Ôöé                    ^^^^^^^^
+    112 Ôöé   });
+    113 Ôöé 
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src\hooks\useCompressor.test.tsx:123:20 lint/style/noNonNullAssertion ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  ! Forbidden non-null assertion.
+  
+    121 Ôöé       handleFileStart(0);
+    122 Ôöé     });
+  > 123 Ôöé     expect(stateOf(current!).step).toBe('compressing');
+        Ôöé                    ^^^^^^^^
+    124 Ôöé     expect(stateOf(current!).currentFileIndex).toBe(0);
+    125 Ôöé     expect(stateOf(current!).files[0].status).toBe('compressing');
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src\hooks\useCompressor.test.tsx:124:20 lint/style/noNonNullAssertion ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  ! Forbidden non-null assertion.
+  
+    122 Ôöé     });
+    123 Ôöé     expect(stateOf(current!).step).toBe('compressing');
+  > 124 Ôöé     expect(stateOf(current!).currentFileIndex).toBe(0);
+        Ôöé                    ^^^^^^^^
+    125 Ôöé     expect(stateOf(current!).files[0].status).toBe('compressing');
+    126 Ôöé     expect(stateOf(current!).files[0].stage).toBe('Iniciando...');
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src\hooks\useCompressor.test.tsx:125:20 lint/style/noNonNullAssertion ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  ! Forbidden non-null assertion.
+  
+    123 Ôöé     expect(stateOf(current!).step).toBe('compressing');
+    124 Ôöé     expect(stateOf(current!).currentFileIndex).toBe(0);
+  > 125 Ôöé     expect(stateOf(current!).files[0].status).toBe('compressing');
+        Ôöé                    ^^^^^^^^
+    126 Ôöé     expect(stateOf(current!).files[0].stage).toBe('Iniciando...');
+    127 Ôöé 
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src\hooks\useCompressor.test.tsx:126:20 lint/style/noNonNullAssertion ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  ! Forbidden non-null assertion.
+  
+    124 Ôöé     expect(stateOf(current!).currentFileIndex).toBe(0);
+    125 Ôöé     expect(stateOf(current!).files[0].status).toBe('compressing');
+  > 126 Ôöé     expect(stateOf(current!).files[0].stage).toBe('Iniciando...');
+        Ôöé                    ^^^^^^^^
+    127 Ôöé 
+    128 Ôöé     const result = {
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src\hooks\useCompressor.test.tsx:138:20 lint/style/noNonNullAssertion ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  ! Forbidden non-null assertion.
+  
+    136 Ôöé       handleFileDone(0, result);
+    137 Ôöé     });
+  > 138 Ôöé     expect(stateOf(current!).files[0].status).toBe('done');
+        Ôöé                    ^^^^^^^^
+    139 Ôöé     expect(stateOf(current!).files[0].progress).toBe(100);
+    140 Ôöé     expect(stateOf(current!).files[0].result).toEqual(result);
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src\hooks\useCompressor.test.tsx:139:20 lint/style/noNonNullAssertion ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  ! Forbidden non-null assertion.
+  
+    137 Ôöé     });
+    138 Ôöé     expect(stateOf(current!).files[0].status).toBe('done');
+  > 139 Ôöé     expect(stateOf(current!).files[0].progress).toBe(100);
+        Ôöé                    ^^^^^^^^
+    140 Ôöé     expect(stateOf(current!).files[0].result).toEqual(result);
+    141 Ôöé 
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+The number of diagnostics exceeds the limit allowed. Use --max-diagnostics to increase it.
+Diagnostics not shown: 10.
+Checked 24 files in 12ms. No fixes applied.
+Found 30 warnings.

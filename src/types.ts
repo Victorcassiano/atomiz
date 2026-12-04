@@ -1,4 +1,4 @@
-export type FileCategory = "pdf" | "image" | "office" | "text" | "unknown";
+export type FileCategory = 'pdf' | 'image' | 'office' | 'text' | 'video' | 'unknown';
 
 export interface FileInfo {
   path: string;
@@ -8,12 +8,13 @@ export interface FileInfo {
   category: FileCategory;
 }
 
-export type CompressionLevel = "fast" | "balanced" | "maximum" | "custom";
+export type CompressionLevel = 'fast' | 'balanced' | 'maximum' | 'custom';
 
 export interface CustomParams {
   quality: number;
   max_dim: number;
   deflate_level: number;
+  video_max_dim?: number;
 }
 
 export interface CompressionResult {
@@ -21,17 +22,38 @@ export interface CompressionResult {
   compressed_size: number;
   reduction_percent: number;
   output_path: string;
+  original_path: string;
 }
 
-export interface ProgressPayload {
-  stage: "analyzing" | "compressing" | "saving";
-  percent: number;
-  message: string;
+export interface BatchFileItem {
+  id: string;
+  info: FileInfo;
+  status: 'pending' | 'compressing' | 'done' | 'error';
+  progress: number;
+  stage: string;
+  result?: CompressionResult;
+  error?: string;
+}
+
+export interface BatchFileResult {
+  index: number;
+  result: { Ok: CompressionResult } | { Err: string };
 }
 
 export type AppState =
-  | { step: "idle" }
-  | { step: "selected"; file: FileInfo }
-  | { step: "compressing"; progress: number; stage: string }
-  | { step: "done"; result: CompressionResult }
-  | { step: "error"; message: string };
+  | { step: 'idle' }
+  | { step: 'selected'; files: BatchFileItem[] }
+  | { step: 'compressing'; files: BatchFileItem[]; currentFileIndex: number }
+  | { step: 'done'; files: BatchFileItem[] }
+  | { step: 'error'; message: string };
+
+export interface HistoryRecord {
+  timestamp: number;
+  input_path: string;
+  output_path: string;
+  original_size: number;
+  compressed_size: number;
+  reduction_percent: number;
+  level: string;
+  category: string;
+}

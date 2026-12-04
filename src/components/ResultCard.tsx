@@ -1,65 +1,108 @@
-import { CheckCircle, RotateCcw, TrendingUp } from "lucide-react";
-import type { CompressionResult } from "../types";
+import { invoke } from '@tauri-apps/api/core';
+import { CheckCircle, FolderOpen, TrendingUp } from 'lucide-react';
+import type { BatchFileItem } from '../types';
+import { formatSize } from '../utils/format';
+import Button from './Button';
+import FileStatusIcon from './FileStatusIcon';
 
 interface ResultCardProps {
-  result: CompressionResult;
+  files: BatchFileItem[];
   onReset: () => void;
+  onRetryFailed: () => void;
 }
 
-function formatSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  if (bytes < 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-  return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
-}
+export default function ResultCard({ files, onReset, onRetryFailed }: ResultCardProps) {
+  const successes = files.filter((f) => f.status === 'done' && f.result);
+  const failures = files.filter((f) => f.status === 'error');
+  const totalOriginal = successes.reduce((sum, f) => sum + (f.result?.original_size ?? 0), 0);
+  const totalCompressed = successes.reduce((sum, f) => sum + (f.result?.compressed_size ?? 0), 0);
+  const totalReduction =
+    totalOriginal > 0 ? ((totalOriginal - totalCompressed) / totalOriginal) * 100 : 0;
 
-export default function ResultCard({ result, onReset }: ResultCardProps) {
-  const isBigger = result.reduction_percent < 0;
-  const absPercent = Math.abs(result.reduction_percent);
+  const outputDir = successes[0]?.result?.output_path.replace(/[/\\][^/\\]+$/, '');
+
+  const handleOpenFolder = async () => {
+    if (outputDir) {
+      try {
+        await invoke('open_folder', { path: outputDir });
+      } catch (err) {
+        console.error('Erro ao abrir pasta:', err);
+      }
+    }
+  };
 
   return (
     <div className="text-center space-y-6 py-4">
-      {isBigger ? (
-        <TrendingUp className="w-16 h-16 mx-auto text-amber-500" />
+      {failures.length > 0 ? (
+        <TrendingUp className="w-16 h-16 mx-auto text-amber-500" aria-hidden="true" />
       ) : (
-        <CheckCircle className="w-16 h-16 mx-auto text-emerald-500" />
+        <CheckCircle className="w-16 h-16 mx-auto text-emerald-500" aria-hidden="true" />
       )}
+
       <div>
         <h2 className="text-xl font-bold text-gray-800 mb-2">
-          {isBigger ? "Arquivo mantido!" : "Compressão concluída!"}
-        </h2>
-        <p className="text-gray-600">
-          De <span className="font-semibold">{formatSize(result.original_size)}</span>{" "}
-          para <span className={`font-semibold ${isBigger ? "text-amber-600" : "text-emerald-600"}`}>
-            {formatSize(result.compressed_size)}
-          </span>{" "}
-          {isBigger ? (
-            <span className="font-bold text-amber-600">
-              ({absPercent.toFixed(0)}% maior — arquivo original preservado)
-            </span>
-          ) : (
-            <span className="font-bold text-emerald-600">
-              ({absPercent.toFixed(0)}% menor)
-            </span>
+          {successes.length} arquivo(s) comprimido(s)
+          {failures.length > 0 && (
+            <span className="text-amber-500"> — {failures.length} com erro</span>
           )}
-        </p>
-        {isBigger && (
-          <p className="text-sm text-gray-400 mt-2">
-            A compressão não reduziu o tamanho. O arquivo original foi mantido intacto.
+        </h2>
+        {successes.length > 0 && (
+          <p className="text-gray-600">
+            De <span className="font-semibold">{formatSize(totalOriginal)}</span> para{' '}
+            <span className="font-semibold text-emerald-600">{formatSize(totalCompressed)}</span>{' '}
+            <span className="font-bold text-emerald-600">({totalReduction.toFixed(0)}% menor)</span>
           </p>
         )}
       </div>
-      <div className="bg-gray-50 rounded-lg p-3 border border-gray-200">
-        <p className="text-xs text-gray-400 mb-1">Salvo em:</p>
-        <p className="text-sm text-gray-600 break-all">{result.output_path}</p>
+
+      <div className="text-left space-y-2 max-h-64 overflow-y-auto border-t border-gray-100 pt-4">
+        {files.map((f) => (
+          <div key={f.id} className="flex items-center gap-2 text-sm min-w-0">
+            <FileStatusIcon status={f.status} />
+            {f.status === 'done' && f.result ? (
+              <>
+                <span className="min-w-0 truncate text-gray-600">{f.info.name}</span>
+                <span className="text-xs text-gray-400 shrink-0">
+                  {formatSize(f.result.original_size)} → {formatSize(f.result.compressed_size)}
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="min-w-0 truncate text-red-500">{f.info.name}</span>
+                <span className="text-xs text-red-400 ml-auto shrink-0 truncate max-w-[200px]">
+                  {f.error ?? 'Erro'}
+                </span>
+              </>
+            )}
+          </div>
+        ))}
       </div>
-      <button
-        onClick={onReset}
-        className="inline-flex items-center gap-2 px-6 py-2 border-2 border-violet-600 text-violet-600 font-semibold rounded-xl hover:bg-violet-50 transition-colors"
-      >
-        <RotateCcw className="w-4 h-4" />
-        Comprimir outro arquivo
-      </button>
+
+      <div className="flex gap-3 justify-center flex-wrap">
+        {successes.length > 0 && outputDir && (
+          <Button
+            variant="secondary"
+            size="md"
+            icon={<FolderOpen className="w-4 h-4" />}
+            onClick={handleOpenFolder}
+          >
+            Abrir pasta
+          </Button>
+        )}
+        {failures.length > 0 && (
+          <Button
+            variant="danger"
+            size="md"
+            icon={<TrendingUp className="w-4 h-4" />}
+            onClick={onRetryFailed}
+          >
+            Tentar novamente ({failures.length})
+          </Button>
+        )}
+        <Button variant="primary" size="md" onClick={onReset}>
+          Comprimir mais arquivos
+        </Button>
+      </div>
     </div>
   );
 }

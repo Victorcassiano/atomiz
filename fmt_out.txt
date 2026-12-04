@@ -1,0 +1,23 @@
+$ biome format src
+D:\Codigos\atomiz\biome.jsonc:15:13 deserialize  DEPRECATED  ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü
+
+  i The use of the recommended field has been deprecated, and will removed in the next major version of Biome. Use preset instead.
+  
+    14 Ôöé   // Regras de lint recomendadas para TypeScript e React.
+  > 15 Ôöé   "linter": {
+       Ôöé             ^
+  > 16 Ôöé     "enabled": true,
+  > 17 Ôöé     "rules": {
+  > 18 Ôöé       "recommended": true
+  > 19 Ôöé     }
+  > 20 Ôöé   },
+       Ôöé   ^
+    21 Ôöé 
+    22 Ôöé   // Formata├º├úo de c├│digo.
+  
+  i Migrate the configuration with the proper command
+  
+  $ biome migrate
+  
+
+Checked 24 files in 5ms. No fixes applied.
