@@ -58,8 +58,8 @@ jobs:
       - name: Setup Rust toolchain
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Install cargo-tauri CLI
-        run: cargo install cargo-tauri
+      - name: Install tauri-cli CLI
+        run: cargo install tauri-cli
 
       - name: Install WiX Toolset
         run: |
@@ -105,14 +105,15 @@ jobs:
             libglib2.0-dev \
             libgobject-2.0-dev \
             libgio-2.0-dev \
-            libwebkit2gtk-4.0-dev \
             libssl-dev \
             libgtk-3-dev \
             libayatana-appindicator3-dev \
             librsvg2-dev
+          # WebKitGTK dev package name varies by Ubuntu version
+          sudo apt-get install -y libwebkit2gtk-4.0-dev || sudo apt-get install -y libwebkit2gtk-4.1-dev
 
-      - name: Install cargo-tauri CLI
-        run: cargo install cargo-tauri
+      - name: Install tauri-cli CLI
+        run: cargo install tauri-cli
 
       - name: Build Tauri (Linux deb + AppImage)
         working-directory: src-tauri
